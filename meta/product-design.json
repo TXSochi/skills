@@ -1,0 +1,24 @@
+{
+  "name": "product-design",
+  "status": "published",
+  "category": "design",
+  "summary": "A thinking partner for early product design: user journeys, flows and interface concepts grounded in accessibility, usability and visual hierarchy.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Use it while an idea is still taking shape, before any pixel work.",
+  "examples": [
+    "Help me think through the onboarding flow for a running app",
+    "/product-design what should the first screen of this app do?"
+  ],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01YXn8HiDpxtuyJv997NmsEU",
+  "updatedAt": "2026-07-16T07:25:49.899626Z"
+}

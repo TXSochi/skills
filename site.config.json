@@ -1,0 +1,17 @@
+{
+  "title": "Skills",
+  "owner": "Michael C",
+  "ownerUrl": "https://michaelc.site",
+  "siteUrl": "",
+  "repo": "",
+  "headline": "Skills I run in Claude",
+  "intro": "Playbooks for showcase mockups, motion, Figma handoff and 3D sites. Each one is a plain SKILL.md folder, so it also installs in Gemini, ChatGPT and Codex.",
+  "categories": [
+    { "id": "showcase", "label": "Showcase", "blurb": "Getting a finished project ready to publish" },
+    { "id": "design", "label": "Design direction", "blurb": "How a page should look before and after it is built" },
+    { "id": "motion", "label": "Motion and 3D", "blurb": "Effects and libraries for scroll, WebGL and line figures" },
+    { "id": "video", "label": "Explainer video", "blurb": "Vertical 3D shorts with narration" },
+    { "id": "workflow", "label": "Workflow", "blurb": "Edits, handoff and long tasks" },
+    { "id": "house", "label": "House rules", "blurb": "Short standing rules Claude reads with the others" }
+  ]
+}

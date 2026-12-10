@@ -1,0 +1,24 @@
+{
+  "name": "glass-apple",
+  "status": "published",
+  "category": "design",
+  "summary": "Applies Apple's Liquid Glass look to web and app projects: frosted floating navigation, tab bars, toolbars, sheets and controls.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Use it on a project that should feel like iOS 26 or macOS 26. It ships a CSS and JS kit and notes for SwiftUI.",
+  "examples": [
+    "/glass-apple add a floating glass tab bar to this web app",
+    "Pakai glass-apple untuk navbar dan sheet di halaman ini"
+  ],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01UHokJ5MeG3i5qhheSJw5wL",
+  "updatedAt": "2026-10-30T15:08:51.686757Z"
+}

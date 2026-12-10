@@ -1,0 +1,37 @@
+{
+  "name": "hairline-create",
+  "status": "published",
+  "category": "motion",
+  "summary": "Draws one isometric line figure that reacts to the pointer, in the style and on the engine of Hairline, and hands it over as a single HTML file.",
+  "origin": "third-party",
+  "author": {
+    "name": "Lucas Marques",
+    "url": "https://github.com/lucasmarkes"
+  },
+  "credits": [],
+  "source": {
+    "label": "lucasmarkes/hairline",
+    "url": "https://github.com/lucasmarkes/hairline"
+  },
+  "license": "MIT",
+  "installFromSource": "npx skills add https://github.com/lucasmarkes/hairline --skill hairline-create",
+  "usage": "Describe an object or idea. It writes the figure, builds the page, then checks eight pictures of it before handing it over.",
+  "examples": [
+    "/hairline-create a loupe over a contact sheet",
+    "/hairline-create a mail slot that opens when the pointer comes near"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "Node",
+    "A browser for the look check"
+  ],
+  "previews": [
+    {
+      "src": "terrain.jpg",
+      "alt": "Hairline terrain figure: an isometric field of hexagonal pillars drawn in thin grey lines",
+      "caption": "The terrain figure, built with the skill's build script"
+    }
+  ],
+  "skillId": "skill_014CLnAQxf1RaKBiQ49htzCt",
+  "updatedAt": "2026-12-03T07:36:29.471813Z"
+}

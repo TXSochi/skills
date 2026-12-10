@@ -1,0 +1,28 @@
+{
+  "name": "video-plane-3d",
+  "status": "published",
+  "category": "video",
+  "summary": "Makes a vertical 9:16 3D explainer video of how a plane flies, from takeoff and cruise to landing, with narration and captions in sync.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Pick an episode and a language. It writes the script, makes the voice, renders the 3D scenes and muxes the captions.",
+  "examples": [
+    "/video-plane-3d how wings make lift, English, 45 seconds"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "Blender (bpy)",
+    "ffmpeg",
+    "ElevenLabs connector for narration"
+  ],
+  "previews": [],
+  "skillId": "skill_019ef6Ph87JVJYVZRYfQjJbY",
+  "updatedAt": "2026-12-07T03:52:05.811637Z"
+}

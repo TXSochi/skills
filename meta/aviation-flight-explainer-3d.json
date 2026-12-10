@@ -1,0 +1,26 @@
+{
+  "name": "aviation-flight-explainer-3d",
+  "status": "draft",
+  "category": "video",
+  "summary": "Earlier version of video-plane-3d: a vertical 3D explainer of how a plane flies, with narration and captions.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Prefer video-plane-3d, which has the render scripts.",
+  "examples": [
+    "/aviation-flight-explainer-3d"
+  ],
+  "needs": [
+    "Code execution (a shell)"
+  ],
+  "previews": [],
+  "skillId": "skill_01R9wtE4BYU5GjVfonsatoMQ",
+  "updatedAt": "2026-12-03T08:03:32.656591Z",
+  "note": "Same description as video-plane-3d; kept as a draft until you decide."
+}

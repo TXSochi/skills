@@ -1,0 +1,29 @@
+{
+  "name": "video-how-cars-work",
+  "status": "published",
+  "category": "video",
+  "summary": "Makes a vertical 3D How Cars Work short (engine, brakes, turbo, gearbox, EV) with ElevenLabs narration and cutaway animation locked to each word.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Pick an episode from its list. English by default, for a US audience.",
+  "examples": [
+    "/video-how-cars-work the four-stroke engine",
+    "/video-how-cars-work how ABS brakes work"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "Blender (bpy)",
+    "ffmpeg",
+    "ElevenLabs connector for narration"
+  ],
+  "previews": [],
+  "skillId": "skill_017eFGY7oDEy38CEFcHXtG5L",
+  "updatedAt": "2026-12-07T03:52:04.510228Z"
+}

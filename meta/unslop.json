@@ -1,0 +1,41 @@
+{
+  "name": "unslop",
+  "status": "published",
+  "category": "design",
+  "summary": "Turns AI-looking UI into a designed interface: finds a direction from the product, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order.",
+  "origin": "third-party",
+  "author": {
+    "name": "Damir Sokolovsky",
+    "url": "https://x.com/heydamir"
+  },
+  "credits": [],
+  "source": {
+    "label": "@heydamir on X",
+    "url": "https://x.com/heydamir"
+  },
+  "license": "CC BY 4.0",
+  "installFromSource": null,
+  "usage": "Point it at a screen, a URL or a screenshot. It audits the slop first, writes a short direction, and only then edits.",
+  "examples": [
+    "/unslop this dashboard",
+    "/unslop make this landing page stop looking AI-generated"
+  ],
+  "needs": [
+    "A browser to render the screen (optional)"
+  ],
+  "previews": [
+    {
+      "src": "hero-after.jpg",
+      "alt": "Landing hero after an unslop pass: painted landscape scene with the headline on calm space",
+      "caption": "Reference result from the unslop library",
+      "focus": "left top"
+    },
+    {
+      "src": "dashboard-after.jpg",
+      "alt": "Dashboard after an unslop pass with quiet neutral chrome and one rich chart",
+      "caption": "Dashboard after the nine passes"
+    }
+  ],
+  "skillId": "skill_01DUyFQBQsSdE7auDHhuD6Uh",
+  "updatedAt": "2026-12-03T07:25:43.940379Z"
+}

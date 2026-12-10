@@ -1,0 +1,24 @@
+{
+  "name": "revision",
+  "status": "published",
+  "category": "workflow",
+  "summary": "Edits only the part of a site you point at, by screenshot or description, and carries the change to every breakpoint and state.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Send a screenshot or name the section, then say what should change. It reads only the lines it needs and reports which breakpoints changed.",
+  "examples": [
+    "/revision the pricing cards: make the middle card the default, do not read all",
+    "/revision change the hero button text, including mobile"
+  ],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01MKX2k4PDb1ceV6u33ASPhx",
+  "updatedAt": "2026-12-08T07:56:32.981423Z"
+}

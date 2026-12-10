@@ -1,0 +1,21 @@
+{
+  "name": "layout-design-rules",
+  "status": "published",
+  "category": "house",
+  "summary": "My layout rules: a 12-column grid, an 8 pt spacing system, generous whitespace, a strong type scale and a black-and-white palette.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "A short standing rule. Claude reads it alongside the other design skills; there is nothing to run.",
+  "examples": [],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01RoYiD8vVxeL6WT4GV3bZJD",
+  "updatedAt": "2026-07-17T03:49:27.249379Z"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "project-description",
+  "status": "published",
+  "category": "showcase",
+  "summary": "Writes a short title and a short description for a finished project, ready for Behance, Dribbble or a case study.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Use it when a project is done and needs a name and a few lines to publish next to its mockups.",
+  "examples": [
+    "/project-description for this project",
+    "Tulis judul dan deskripsi singkat untuk project ini"
+  ],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_011ko1rK2hM9XrLTdmHEtC3S",
+  "updatedAt": "2026-10-31T14:14:09.839265Z"
+}

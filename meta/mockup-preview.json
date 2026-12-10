@@ -1,0 +1,39 @@
+{
+  "name": "mockup-preview",
+  "status": "published",
+  "category": "showcase",
+  "summary": "Turns a finished site or app into Behance and Dribbble covers, a 60 fps scroll demo and full-page JPGs.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Run it in the chat where the project lives, once the site works. It needs the project folder or a live URL, because the demo video records the real page scrolling.",
+  "examples": [
+    "/mockup-preview for this project. Make the Behance cover, Dribbble cover, desktop and mobile demo, and full-page JPGs.",
+    "/mockup-preview, only the full-page JPG for desktop and mobile"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "Playwright",
+    "ffmpeg"
+  ],
+  "previews": [
+    {
+      "src": "teduh-behance-cover.jpg",
+      "alt": "Behance cover for the Teduh rain-sound app: laptop and phone mockups on a pale background",
+      "caption": "Behance cover, 1400 × 1050, made for Teduh"
+    },
+    {
+      "src": "teduh-dribbble-shot.jpg",
+      "alt": "Wide Dribbble shot for Teduh with desktop and mobile screens",
+      "caption": "Dribbble shot, 2000 × 600"
+    }
+  ],
+  "skillId": "skill_01EKvdFhusTS73YqSvQdJwoz",
+  "updatedAt": "2026-12-08T16:59:26.667276Z"
+}

@@ -1,0 +1,262 @@
+/* ==========================================================================
+   glass-apple.css — web approximation of Apple's Liquid Glass (iOS 26)
+   Native Liquid Glass has no web API. This uses backdrop-filter, layered
+   highlights and spring motion. Copy into the project, keep the tokens.
+   Rule of thumb: glass = functional layer (nav, toolbars, floating controls,
+   sheets, menus). Content layer uses .ga-material-* (no specular rim).
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* type */
+  --ga-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Inter", "Segoe UI", Roboto, sans-serif;
+
+  /* system colors (light) */
+  --ga-accent: #007aff;
+  --ga-green: #34c759;
+  --ga-bg: #f2f2f7;
+  --ga-label: rgba(0, 0, 0, .88);
+  --ga-label-2: rgba(60, 60, 67, .66);
+  --ga-label-3: rgba(60, 60, 67, .34);
+  --ga-separator: rgba(60, 60, 67, .18);
+  --ga-solid: #ffffff;               /* fallback when transparency is reduced */
+
+  /* Liquid Glass (regular) */
+  --ga-glass-fill: rgba(255, 255, 255, .50);
+  --ga-glass-fill-clear: rgba(255, 255, 255, .12);
+  --ga-glass-edge: rgba(255, 255, 255, .70);
+  --ga-glass-edge-soft: rgba(255, 255, 255, .14);
+  --ga-glass-shadow: 0 12px 32px rgba(20, 20, 50, .16), 0 2px 8px rgba(20, 20, 50, .08);
+  --ga-blur: 22px;
+  --ga-saturate: 1.8;
+  --ga-dim: rgba(0, 0, 0, .35);      /* HIG: dim bright content under CLEAR glass */
+
+  /* standard materials (content layer) */
+  --ga-mat-ultrathin: rgba(255, 255, 255, .30);
+  --ga-mat-thin: rgba(255, 255, 255, .50);
+  --ga-mat-regular: rgba(255, 255, 255, .68);
+  --ga-mat-thick: rgba(255, 255, 255, .84);
+
+  /* shape — concentric: inner radius = outer radius - padding */
+  --ga-r-sm: 12px;
+  --ga-r-md: 20px;
+  --ga-r-lg: 28px;
+  --ga-r-xl: 36px;
+  --ga-r-pill: 999px;
+
+  /* motion */
+  --ga-spring: cubic-bezier(.34, 1.45, .64, 1);
+  --ga-ease: cubic-bezier(.2, .8, .2, 1);
+  --ga-dur: .45s;
+}
+
+/* dark: system preference unless the page forces light; or forced via data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ga-accent: #0a84ff; --ga-green: #30d158; --ga-bg: #000;
+    --ga-label: rgba(255, 255, 255, .92); --ga-label-2: rgba(235, 235, 245, .64);
+    --ga-label-3: rgba(235, 235, 245, .32); --ga-separator: rgba(84, 84, 88, .55);
+    --ga-solid: #1c1c1e;
+    --ga-glass-fill: rgba(44, 44, 50, .42); --ga-glass-fill-clear: rgba(255, 255, 255, .06);
+    --ga-glass-edge: rgba(255, 255, 255, .30); --ga-glass-edge-soft: rgba(255, 255, 255, .06);
+    --ga-glass-shadow: 0 14px 36px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .35);
+    --ga-mat-ultrathin: rgba(60, 60, 67, .30); --ga-mat-thin: rgba(44, 44, 50, .50);
+    --ga-mat-regular: rgba(36, 36, 40, .68); --ga-mat-thick: rgba(28, 28, 30, .86);
+  }
+}
+:root[data-theme="dark"] {
+  --ga-accent: #0a84ff; --ga-green: #30d158; --ga-bg: #000;
+  --ga-label: rgba(255, 255, 255, .92); --ga-label-2: rgba(235, 235, 245, .64);
+  --ga-label-3: rgba(235, 235, 245, .32); --ga-separator: rgba(84, 84, 88, .55);
+  --ga-solid: #1c1c1e;
+  --ga-glass-fill: rgba(44, 44, 50, .42); --ga-glass-fill-clear: rgba(255, 255, 255, .06);
+  --ga-glass-edge: rgba(255, 255, 255, .30); --ga-glass-edge-soft: rgba(255, 255, 255, .06);
+  --ga-glass-shadow: 0 14px 36px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .35);
+  --ga-mat-ultrathin: rgba(60, 60, 67, .30); --ga-mat-thin: rgba(44, 44, 50, .50);
+  --ga-mat-regular: rgba(36, 36, 40, .68); --ga-mat-thick: rgba(28, 28, 30, .86);
+}
+
+/* ---------- base ---------- */
+.ga-root {
+  font-family: var(--ga-font);
+  color: var(--ga-label);
+  background: var(--ga-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.ga-secondary { color: var(--ga-label-2); }
+.ga-tertiary  { color: var(--ga-label-3); }
+
+/* ---------- the glass material ---------- */
+.ga-glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--ga-r, var(--ga-r-lg));
+  background: var(--ga-glass-fill);
+  -webkit-backdrop-filter: blur(var(--ga-blur)) saturate(var(--ga-saturate));
+  backdrop-filter: blur(var(--ga-blur)) saturate(var(--ga-saturate));
+  box-shadow:
+    var(--ga-glass-shadow),
+    inset 0 1px 0 var(--ga-glass-edge),
+    inset 0 -1px 0 var(--ga-glass-edge-soft),
+    inset 0 0 0 1px var(--ga-glass-edge-soft);
+  transition: transform var(--ga-dur) var(--ga-spring), background .3s var(--ga-ease), box-shadow .3s var(--ga-ease);
+}
+/* specular rim: bright top-left, bright bottom-right, dim between */
+.ga-glass::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; padding: 1px;
+  background: linear-gradient(140deg, rgba(255,255,255,.95), rgba(255,255,255,.08) 32%, rgba(255,255,255,0) 62%, rgba(255,255,255,.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .85;
+}
+/* interactive light: follows the pointer (set --mx/--my in JS) */
+.ga-glass::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; opacity: 0; transition: opacity .3s var(--ga-ease);
+  background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.38), transparent 65%);
+}
+.ga-glass.ga-interactive:hover::after,
+.ga-glass.ga-interactive:focus-visible::after { opacity: 1; }
+.ga-glass.ga-interactive:active { transform: scale(.96); }
+
+/* clear variant: ONLY over photos/video/rich backgrounds. Pair with .ga-dim if bright */
+.ga-glass--clear {
+  background: var(--ga-glass-fill-clear);
+  --ga-blur: 6px; --ga-saturate: 1.4;
+}
+.ga-dim { position: relative; }
+.ga-dim::after { content: ""; position: absolute; inset: 0; background: var(--ga-dim); pointer-events: none; border-radius: inherit; }
+
+/* tint: color goes on the glass, not behind it. Use for ONE primary action. */
+.ga-glass--tint {
+  --ga-tint: var(--ga-accent);
+  background: color-mix(in srgb, var(--ga-tint) 78%, transparent);
+  color: #fff;
+}
+
+/* group: adjacent controls share one glass surface (web analog of GlassEffectContainer) */
+.ga-group { display: inline-flex; align-items: center; gap: 2px; padding: 4px; --ga-r: var(--ga-r-pill); }
+.ga-group > * { position: relative; }
+.ga-group.ga-glass--split { gap: 8px; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ga-group.ga-glass--split::before, .ga-group.ga-glass--split::after { display: none; }
+
+/* never nest glass inside glass: a child .ga-glass inside .ga-glass loses its blur */
+
+/* ---------- controls ---------- */
+.ga-btn {
+  --ga-r: var(--ga-r-pill);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 22px; border: 0; cursor: pointer;
+  font: 600 16px/1 var(--ga-font); letter-spacing: -.01em; color: var(--ga-label);
+}
+.ga-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--ga-accent) 70%, transparent); outline-offset: 3px; }
+.ga-btn--prominent { color: #fff; }
+.ga-btn--lg { min-height: 52px; padding: 0 30px; font-size: 17px; }
+.ga-iconbtn { width: 44px; height: 44px; padding: 0; }
+.ga-iconbtn svg { width: 20px; height: 20px; }
+
+.ga-bar {                      /* floating top navigation / toolbar capsule */
+  --ga-r: var(--ga-r-pill);
+  display: flex; align-items: center; gap: 6px; padding: 6px;
+}
+.ga-bar a, .ga-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--ga-r-pill);
+  font: 500 15px/1 var(--ga-font); color: var(--ga-label-2); text-decoration: none; border: 0; background: none; cursor: pointer;
+  transition: background .3s var(--ga-ease), color .3s var(--ga-ease);
+}
+.ga-bar a[aria-current="page"], .ga-tab[aria-selected="true"] {
+  color: var(--ga-accent); background: color-mix(in srgb, var(--ga-label) 8%, transparent);
+}
+.ga-tabbar {                   /* floating bottom tab bar (mobile). Minimizes on scroll via JS */
+  position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  --ga-r: var(--ga-r-pill); display: flex; gap: 2px; padding: 6px; z-index: 50;
+  transition: transform var(--ga-dur) var(--ga-spring), padding .3s var(--ga-ease);
+}
+.ga-tabbar .ga-tab { flex-direction: column; gap: 4px; font-size: 11px; padding: 8px 18px; }
+.ga-tabbar .ga-tab svg { width: 24px; height: 24px; }
+.ga-tabbar.is-min { transform: translateX(-50%) scale(.86) translateY(6px); }
+.ga-tabbar.is-min .ga-tab span { display: none; }
+
+.ga-search { --ga-r: var(--ga-r-pill); display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; }
+.ga-search input { flex: 1; border: 0; background: none; outline: 0; font: 400 17px var(--ga-font); color: var(--ga-label); min-width: 0; }
+.ga-search input::placeholder { color: var(--ga-label-2); }
+
+/* segmented control: glass thumb slides over a thin-material track */
+/* track has NO backdrop-filter: a blurred parent would stop the glass thumb from sampling the page */
+.ga-segmented { position: relative; display: inline-flex; padding: 4px; border-radius: var(--ga-r-pill); background: var(--ga-mat-thin);
+  box-shadow: inset 0 0 0 .5px var(--ga-separator); }
+.ga-segmented button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; padding: 9px 18px; border-radius: var(--ga-r-pill);
+  font: 600 14px/1 var(--ga-font); color: var(--ga-label-2); transition: color .25s; }
+.ga-segmented button[aria-pressed="true"] { color: var(--ga-label); }
+.ga-segmented .ga-thumb { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; --ga-r: var(--ga-r-pill);
+  transition: transform .5s var(--ga-spring), width .5s var(--ga-spring); }
+
+/* toggle: knob turns into glass while pressed (HIG: transient interactive element) */
+.ga-toggle { appearance: none; -webkit-appearance: none; position: relative; width: 51px; height: 31px; border-radius: 999px; border: 0; cursor: pointer;
+  background: color-mix(in srgb, var(--ga-label-3) 70%, transparent); transition: background .3s var(--ga-ease); flex: none; }
+.ga-toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 999px; background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .45s var(--ga-spring), width .3s var(--ga-spring), background .2s, backdrop-filter .2s; }
+.ga-toggle:checked { background: var(--ga-green); }
+.ga-toggle:checked::after { transform: translateX(20px); }
+.ga-toggle:active::after { width: 36px; background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ga-toggle:checked:active::after { transform: translateX(11px); }
+.ga-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--ga-accent) 70%, transparent); outline-offset: 3px; }
+
+/* slider: glass knob */
+.ga-slider { appearance: none; -webkit-appearance: none; width: 100%; height: 6px; border-radius: 99px; outline: 0;
+  background: linear-gradient(var(--ga-accent), var(--ga-accent)) 0/var(--ga-fill, 50%) 100% no-repeat, var(--ga-separator); }
+.ga-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 24px; border-radius: 99px; background: rgba(255,255,255,.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,.28), inset 0 1px 0 #fff; cursor: grab; transition: transform .3s var(--ga-spring), background .2s; }
+.ga-slider:active::-webkit-slider-thumb { transform: scale(1.18); background: rgba(255,255,255,.6); }
+.ga-slider::-moz-range-thumb { width: 34px; height: 24px; border: 0; border-radius: 99px; background: rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+
+/* ---------- containers ---------- */
+.ga-sheet { --ga-r: var(--ga-r-xl); padding: 24px; background: var(--ga-mat-regular); --ga-blur: 30px; }
+.ga-sheet--full { background: var(--ga-mat-thick); }   /* expanded sheets become more opaque */
+.ga-sidebar { --ga-r: var(--ga-r-lg); padding: 10px; }
+.ga-menu { --ga-r: var(--ga-r-md); padding: 6px; min-width: 220px; }
+.ga-menu [role="menuitem"] { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: calc(var(--ga-r-md) - 6px); font: 500 16px var(--ga-font); cursor: pointer; }
+.ga-menu [role="menuitem"]:hover { background: color-mix(in srgb, var(--ga-label) 8%, transparent); }
+
+/* ---------- content layer: STANDARD materials, never .ga-glass ---------- */
+.ga-material-ultrathin { background: var(--ga-mat-ultrathin); }
+.ga-material-thin      { background: var(--ga-mat-thin); }
+.ga-material-regular   { background: var(--ga-mat-regular); }
+.ga-material-thick     { background: var(--ga-mat-thick); }
+[class*="ga-material-"] { -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  border-radius: var(--ga-r-lg); box-shadow: inset 0 0 0 .5px var(--ga-separator); }
+
+/* grouped list: bigger rows, bigger corner radius, title-style section headers (not ALL CAPS) */
+.ga-list { border-radius: var(--ga-r-lg); overflow: hidden; background: var(--ga-mat-regular); }
+.ga-list > * { min-height: 52px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ga-list > * + * { border-top: .5px solid var(--ga-separator); }
+.ga-section-title { font: 600 15px var(--ga-font); color: var(--ga-label-2); margin: 0 0 8px 20px; text-transform: none; }
+
+/* scroll edge effect: content fades/blurs as it slides under a floating bar */
+.ga-edge-top, .ga-edge-bottom { position: sticky; z-index: 40; height: 72px; pointer-events: none; margin-bottom: -72px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.ga-edge-top { top: 0; }
+.ga-edge-bottom { bottom: 0; transform: scaleY(-1); margin-bottom: 0; margin-top: -72px; }
+
+/* ---------- accessibility + fallbacks ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .ga-glass, [class*="ga-material-"], .ga-segmented { background: var(--ga-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ga-glass--tint { background: var(--ga-tint); }
+}
+@media (prefers-contrast: more) {
+  .ga-glass { background: var(--ga-solid); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1.5px var(--ga-label-2); }
+  .ga-glass--tint { background: var(--ga-tint); }
+  .ga-glass::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ga-glass, .ga-segmented .ga-thumb, .ga-toggle::after, .ga-tabbar { transition: none; }
+  .ga-glass.ga-interactive:active { transform: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ga-glass { background: var(--ga-solid); }
+}
+@media (max-width: 640px) { :root { --ga-blur: 18px; } }  /* cheaper on phones */

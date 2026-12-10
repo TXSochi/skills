@@ -1,0 +1,26 @@
+{
+  "name": "auto-resume-after-limit",
+  "status": "published",
+  "category": "workflow",
+  "summary": "Schedules a message back into the same chat for when the usage limit resets, and keeps a PROGRESS.md so a long task picks up where it stopped.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Start it before a long build. Give the reset time shown on the Usage page; it schedules the resume a few minutes later and records each finished stage.",
+  "examples": [
+    "/auto-resume-after-limit reset 3:10 AM, then build the site from spec.md",
+    "/auto-resume-after-limit reset 17:30 offset 8"
+  ],
+  "needs": [
+    "A scheduling tool in the chat (Claude scheduled messages)"
+  ],
+  "previews": [],
+  "skillId": "skill_014JUif1VhYzKA9UsdkNCyDf",
+  "updatedAt": "2026-12-02T05:06:05.682943Z"
+}

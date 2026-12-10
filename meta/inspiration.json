@@ -1,0 +1,21 @@
+{
+  "name": "inspiration",
+  "status": "published",
+  "category": "house",
+  "summary": "The products I look to for visual reference: Apple, Airbnb, Stripe, Linear, Framer, Notion, Vercel, Arc, Nothing, Porsche and Tesla.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "A short standing rule. Claude reads it alongside the other design skills; there is nothing to run.",
+  "examples": [],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01Rb1q9Z25pNqEnm15suUU56",
+  "updatedAt": "2026-07-17T03:53:29.802013Z"
+}

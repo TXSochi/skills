@@ -1,0 +1,30 @@
+{
+  "name": "hairline-adopt",
+  "status": "published",
+  "category": "motion",
+  "summary": "Takes an SVG you already have (an icon, a logo, an illustration) and rebuilds it as a Hairline figure with a gesture that answers the pointer.",
+  "origin": "third-party",
+  "author": {
+    "name": "Lucas Marques",
+    "url": "https://github.com/lucasmarkes"
+  },
+  "credits": [],
+  "source": {
+    "label": "lucasmarkes/hairline",
+    "url": "https://github.com/lucasmarkes/hairline"
+  },
+  "license": "MIT",
+  "installFromSource": "npx skills add https://github.com/lucasmarkes/hairline --skill hairline-adopt",
+  "usage": "Attach the SVG and run it. It reads the drawing, then hands off to hairline-create.",
+  "examples": [
+    "/hairline-adopt logo.svg"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "Node",
+    "A browser for the look check"
+  ],
+  "previews": [],
+  "skillId": "skill_01B6mmrHHy2nv6Gim7bKPkGK",
+  "updatedAt": "2026-12-03T07:36:27.057518Z"
+}

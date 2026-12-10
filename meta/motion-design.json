@@ -1,0 +1,21 @@
+{
+  "name": "motion-design",
+  "status": "published",
+  "category": "house",
+  "summary": "My motion rules: Three.js, GSAP and ScrollTrigger for scroll and pointer motion that stays at 60 fps and respects reduced motion.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "A short standing rule. Claude reads it alongside the other design skills; there is nothing to run.",
+  "examples": [],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01WZCPssqjWDsFbYTquRTY3w",
+  "updatedAt": "2026-07-17T03:51:12.130519Z"
+}

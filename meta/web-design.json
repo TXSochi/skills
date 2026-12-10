@@ -1,0 +1,23 @@
+{
+  "name": "web-design",
+  "status": "published",
+  "category": "design",
+  "summary": "My default rules for designing websites and landing pages: tasteful 3D, scroll-based motion, responsive layouts and production-ready code.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Claude reads it whenever I ask for a website, landing page or dashboard.",
+  "examples": [
+    "Design a landing page for a coffee roastery"
+  ],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01Tu7bh17oifL4qCVY3XGAjC",
+  "updatedAt": "2026-07-16T08:58:52.765609Z"
+}

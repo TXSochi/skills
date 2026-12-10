@@ -1,0 +1,21 @@
+{
+  "name": "frontend",
+  "status": "published",
+  "category": "house",
+  "summary": "My default frontend stack and code rules: Next.js, React, TypeScript, Tailwind, Framer Motion and Lucide, with semantic, accessible markup.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "A short standing rule. Claude reads it alongside the other design skills; there is nothing to run.",
+  "examples": [],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_0122cn91SjhoZHkpFgejBVCM",
+  "updatedAt": "2026-07-17T03:51:48.723009Z"
+}

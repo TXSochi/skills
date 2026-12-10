@@ -1,0 +1,39 @@
+{
+  "name": "warp-carousel",
+  "status": "published",
+  "category": "motion",
+  "summary": "Drops in the Warp Carousel, a WebGL ring of stat cards that bends at the edges like a wide lens, or builds a quick preview page of it.",
+  "origin": "adapted",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [
+    {
+      "name": "Louis Studios",
+      "role": "Warp Carousel component"
+    }
+  ],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Say where it goes and give the cards' numbers and labels, or ask for a preview page first.",
+  "examples": [
+    "/warp-carousel add it under the hero with our four stats",
+    "pasang warp carousel, preview dulu"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "React project or Node (for the preview page)"
+  ],
+  "previews": [
+    {
+      "src": "warp-carousel.jpg",
+      "alt": "Warp Carousel: a ring of colorful stat cards curving away at the edges, the front card reads 95 fps",
+      "caption": "Preview page built by the skill's script",
+      "focus": "center"
+    }
+  ],
+  "skillId": "skill_01Ff9HZcgaWMaKJPVhUaD6em",
+  "updatedAt": "2026-12-07T03:37:36.069038Z"
+}

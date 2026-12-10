@@ -1,0 +1,24 @@
+{
+  "name": "skills-library",
+  "version": "1.0.0",
+  "description": "Catalogue of Michael C's Claude skills, built into a static site",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:preview": "node scripts/build.mjs --preview",
+    "sync": "node scripts/sync-from-claude.mjs",
+    "dev": "node scripts/build.mjs && npx --yes serve dist"
+  },
+  "license": "SEE LICENSE IN README.md",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "fflate": "^0.8.4",
+    "marked": "^15.0.12",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

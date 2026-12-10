@@ -1,0 +1,34 @@
+{
+  "name": "mengto-skills",
+  "status": "published",
+  "category": "motion",
+  "summary": "Meng To's library of 277 design and build playbooks, bundled as one skill: web design, WebGL and Three.js, GSAP scroll, glass UI, 3D, illustration and video.",
+  "origin": "adapted",
+  "author": {
+    "name": "Meng To",
+    "url": "https://github.com/MengTo"
+  },
+  "credits": [
+    {
+      "name": "Michael C",
+      "role": "bundled as one skill"
+    }
+  ],
+  "source": {
+    "label": "MengTo/Skills",
+    "url": "https://github.com/MengTo/Skills"
+  },
+  "license": "MIT",
+  "installFromSource": null,
+  "usage": "Name a playbook (for example refract-rain-glass) or describe the effect. It searches the index and unpacks only that one playbook.",
+  "examples": [
+    "/mengto-skills refract-rain-glass for the hero",
+    "Use a MengTo skill for a dithered dark background"
+  ],
+  "needs": [
+    "Code execution (a shell)"
+  ],
+  "previews": [],
+  "skillId": "skill_01UBT2yRBnSjZaG9sSRgchNU",
+  "updatedAt": "2026-12-09T06:35:25.987397Z"
+}

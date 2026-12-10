@@ -1,0 +1,25 @@
+{
+  "name": "transform-to-figma",
+  "status": "published",
+  "category": "workflow",
+  "summary": "Moves a design made in Claude into a Figma file as editable layers, with auto layout, responsive frames and its animation.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Create a blank Figma Design file, paste its link, and point at the design. It checks the connected Figma account and runs a small write test first.",
+  "examples": [
+    "/transform-to-figma move this landing page into https://www.figma.com/design/…"
+  ],
+  "needs": [
+    "Figma connector with edit access (Full seat)"
+  ],
+  "previews": [],
+  "skillId": "skill_01Go8F3swJ8zVDqGR8zXbgqB",
+  "updatedAt": "2026-11-05T08:13:30.669579Z"
+}

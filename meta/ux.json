@@ -1,0 +1,21 @@
+{
+  "name": "ux",
+  "status": "published",
+  "category": "house",
+  "summary": "Asks Claude to explain the UX reasoning behind a layout: user flow, accessibility, readability and mobile-first choices.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "A short standing rule. Claude reads it alongside the other design skills; there is nothing to run.",
+  "examples": [],
+  "needs": [],
+  "previews": [],
+  "skillId": "skill_01PCS4UrmGJofeVYpwegGWgu",
+  "updatedAt": "2026-07-17T03:52:47.918765Z"
+}

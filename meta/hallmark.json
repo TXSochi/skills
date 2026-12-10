@@ -1,0 +1,47 @@
+{
+  "name": "hallmark",
+  "status": "published",
+  "category": "design",
+  "summary": "Builds new pages that look designed, not generated: picks a page structure and one of its themes, then runs a long slop test before handing the page back.",
+  "origin": "third-party",
+  "author": {
+    "name": "Together AI (Nutlope)",
+    "url": "https://github.com/nutlope"
+  },
+  "credits": [],
+  "source": {
+    "label": "nutlope/hallmark",
+    "url": "https://github.com/nutlope/hallmark"
+  },
+  "license": "MIT",
+  "installFromSource": "npx skills add https://github.com/nutlope/hallmark --skill hallmark",
+  "usage": "Ask for a new page and let it choose, or use one of its verbs: audit, redesign or study.",
+  "examples": [
+    "/hallmark build a landing page for a ceramics studio",
+    "/hallmark audit index.html",
+    "/hallmark study https://example.com"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "Node (for its render checks)"
+  ],
+  "previews": [
+    {
+      "src": "theme-grid.jpg",
+      "alt": "Hallmark grid theme: Swiss-poster landing page in blue and white",
+      "caption": "Theme: grid"
+    },
+    {
+      "src": "theme-editorial.jpg",
+      "alt": "Hallmark editorial theme: magazine-style page titled Repair",
+      "caption": "Theme: editorial"
+    },
+    {
+      "src": "theme-carnival.jpg",
+      "alt": "Hallmark carnival theme: bold hot-sauce product page in red and cream",
+      "caption": "Theme: carnival"
+    }
+  ],
+  "skillId": "skill_01PkfY8pCTYiVQDJa65xKu1v",
+  "updatedAt": "2026-12-03T07:14:03.152624Z"
+}

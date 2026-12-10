@@ -1,0 +1,28 @@
+{
+  "name": "scroll-flythrough",
+  "status": "published",
+  "category": "motion",
+  "summary": "Adds a scroll-scrubbed camera fly-through to any site: a frame sequence on canvas driven by GSAP ScrollTrigger and Lenis, with chapter overlays, a progress rail and a finale.",
+  "origin": "own",
+  "author": {
+    "name": "Michael C",
+    "url": "https://michaelc.site"
+  },
+  "credits": [],
+  "source": null,
+  "license": null,
+  "installFromSource": null,
+  "usage": "Bring a scene (a Blender render, one continuous video or generated frames) and the site. The effect fits any theme; content and colors stay yours.",
+  "examples": [
+    "/scroll-flythrough add a camera fly-through through the villa to the hero",
+    "/scroll-flythrough use frames from this video"
+  ],
+  "needs": [
+    "Code execution (a shell)",
+    "ffmpeg",
+    "Blender (optional)"
+  ],
+  "previews": [],
+  "skillId": "skill_01JWBXhmXkPsvX2Fe43GraEm",
+  "updatedAt": "2026-11-09T07:34:23.669879Z"
+}
