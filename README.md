@@ -16,6 +16,7 @@ site.config.json        site title, URL, repo link and the category list
 scripts/sync-from-claude.mjs   copies skills from my Claude account into skills/
 scripts/build.mjs       builds dist/: pages, ZIP and .skill downloads, catalog.json, sitemap
 src/                    the site's CSS and JS
+middleware.js           the password pop-up (reads SITE_PASSWORD from Vercel)
 .claude/skills/publish-skills/  the /publish-skills skill for Claude Code
 ```
 
