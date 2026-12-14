@@ -35,31 +35,78 @@
     });
   }
 
-  // Index filter and search
-  const q = document.getElementById('q');
-  const chips = [...document.querySelectorAll('.chip')];
-  const rows = [...document.querySelectorAll('.row')];
-  const groups = [...document.querySelectorAll('.group')];
-  const empty = document.querySelector('.empty');
-  let cat = 'all';
-  const apply = () => {
-    const words = (q?.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const r of rows) {
-      const ok = (cat === 'all' || r.dataset.cat === cat) && words.every(w => r.dataset.text.includes(w));
-      r.hidden = !ok; if (ok) shown++;
-    }
-    for (const g of groups) g.hidden = !g.querySelector('.row:not([hidden])');
-    if (empty) empty.hidden = shown > 0;
-  };
-  for (const c of chips) c.addEventListener('click', () => {
-    cat = c.dataset.cat; for (const o of chips) o.setAttribute('aria-pressed', o === c); apply();
-  });
-  q?.addEventListener('input', apply);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && q && !/input|textarea|select/i.test(document.activeElement?.tagName || '') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus(); }
-    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; apply(); q.blur(); }
-  });
+  // Index: type, status, category and industry filters plus search, kept in the URL
+  const grid = document.querySelector('.grid');
+  if (grid) {
+    const q = document.getElementById('q');
+    const tiles = [...grid.querySelectorAll('.tile')];
+    const btns = [...document.querySelectorAll('[data-f]')];
+    const empty = document.querySelector('.empty');
+    const shownEl = document.getElementById('shown');
+    const reset = document.querySelector('.reset');
+    const state = { type: 'all', status: 'all', cat: null, ind: null };
+    const keys = { type: 'type', status: 'status', cat: 'cat', ind: 'ind' };
+    const field = { cat: 'cat', ind: 'ind', status: 'status', type: 'type' };
+    const words = () => (q?.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const match = (t, s, w) =>
+      (s.type === 'all' || t.dataset.type === s.type) &&
+      (s.status === 'all' || t.dataset.status === s.status) &&
+      (!s.cat || t.dataset.cat === s.cat) &&
+      (!s.ind || t.dataset.ind === s.ind) &&
+      w.every(x => t.dataset.text.includes(x));
+    const read = () => {
+      const u = new URLSearchParams(location.search);
+      for (const k of Object.keys(keys)) { const v = u.get(k); if (v && btns.some(b => b.dataset.f === k && b.dataset.v === v)) state[k] = v; }
+      if (q && u.get('q')) q.value = u.get('q');
+    };
+    const write = () => {
+      const u = new URLSearchParams();
+      if (state.type !== 'all') u.set('type', state.type);
+      if (state.status !== 'all') u.set('status', state.status);
+      if (state.cat) u.set('cat', state.cat);
+      if (state.ind) u.set('ind', state.ind);
+      if (q?.value.trim()) u.set('q', q.value.trim());
+      const s = u.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    };
+    const apply = () => {
+      const w = words();
+      let shown = 0;
+      for (const t of tiles) { const ok = match(t, state, w); t.hidden = !ok; if (ok) shown++; }
+      for (const b of btns) {
+        const f = b.dataset.f, v = b.dataset.v;
+        const on = (f === 'cat' || f === 'ind') ? state[f] === v : state[f] === v;
+        b.setAttribute('aria-pressed', on);
+        // a chip that belongs to the other type hides
+        if (b.dataset.for) b.hidden = state.type !== 'all' && b.dataset.for !== state.type;
+        const c = b.querySelector('[data-count]');
+        if (c) {
+          const s2 = { ...state, [f]: (f === 'cat' || f === 'ind') ? v : v };
+          const n = tiles.filter(t => match(t, s2, w)).length;
+          c.textContent = n;
+          if (f === 'cat' || f === 'ind') b.disabled = n === 0 && !on;
+        }
+      }
+      if (shownEl) shownEl.textContent = shown;
+      if (empty) empty.hidden = shown > 0;
+      if (reset) reset.hidden = state.type === 'all' && state.status === 'all' && !state.cat && !state.ind && !w.length;
+      write();
+    };
+    for (const b of btns) b.addEventListener('click', () => {
+      const f = b.dataset.f, v = b.dataset.v;
+      if (f === 'cat' || f === 'ind') state[f] = state[f] === v ? null : v;
+      else state[f] = v;
+      if (f === 'type' && state.cat) { const cb = btns.find(x => x.dataset.f === 'cat' && x.dataset.v === state.cat); if (cb?.dataset.for && v !== 'all' && cb.dataset.for !== v) state.cat = null; }
+      apply();
+    });
+    reset?.addEventListener('click', () => { state.type = 'all'; state.status = 'all'; state.cat = null; state.ind = null; if (q) q.value = ''; apply(); });
+    q?.addEventListener('input', apply);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && q && !/input|textarea|select/i.test(document.activeElement?.tagName || '') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus(); }
+      if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; apply(); q.blur(); }
+    });
+    read(); apply();
+  }
 
   // Links to the full SKILL.md open it
   document.addEventListener('click', (e) => {

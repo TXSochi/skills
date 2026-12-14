@@ -103,6 +103,55 @@ kbd{font-size:12px;line-height:18px;padding:0 6px;border:1px solid var(--line);b
 .row-date{grid-area:date;text-align:right;white-space:nowrap;font:13px "Plex Mono",monospace;color:var(--mute);font-variant-numeric:tabular-nums}
 .empty{margin:24px 0 0;color:var(--mute)}
 
+/* index: filters and grid, read like a contact sheet */
+.filters{display:grid;gap:16px}
+.filter-top{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.filter-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px}
+.seg-btn{height:38px;padding:0 14px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 16px "Archivo",system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg-btn span{margin-left:4px;font:400 12px "Plex Mono",monospace;color:var(--mute)}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg-btn[aria-pressed=true] span{color:inherit;opacity:.7}
+.seg-sm .seg-btn{height:30px;padding:0 10px;font-size:14px}
+.seg-label{padding:0 8px 0 6px;font:400 12px "Plex Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.chip-rows{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.chip-row{display:flex;align-items:flex-start;gap:12px}
+.row-label{flex:none;width:76px;padding-top:7px;font:400 12px "Plex Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.chip-row .chips{flex:1}
+.chip{border-color:var(--line)}
+.chip[disabled]{opacity:.38;cursor:default}
+.chip[hidden]{display:none}
+.result-line{display:flex;align-items:center;gap:12px;margin:24px 0 16px;font:13px "Plex Mono",monospace;color:var(--mute)}
+.reset{border:0;padding:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:32px 20px}
+.tile{position:relative;display:flex;flex-direction:column}
+.tile[hidden]{display:none}
+.tile-img{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:var(--raise)}
+.tile-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s var(--ease)}
+a.tile-img:hover img{transform:scale(1.025)}
+.new{position:absolute;top:10px;left:10px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--ink);font:500 12px/18px "Archivo",system-ui,sans-serif;box-shadow:0 0 0 1px var(--line)}
+.ph{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:100%;padding:16px 18px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.ph-name{font-weight:800;font-stretch:112%;font-size:clamp(22px,2.2vw,28px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.ph-sub{font:12px/18px "Plex Mono",monospace;color:var(--mute)}
+.ph-skill .ph-name{font-family:"Plex Mono",monospace;font-weight:500;font-stretch:100%;font-size:20px;letter-spacing:0}
+.ph-skill .ph-sub{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:34ch}
+.tile-cap{display:flex;align-items:center;gap:8px;margin-top:12px;min-height:26px}
+.tile-name{margin:0;font-weight:700;font-stretch:106%;font-size:17px;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.tile-name.mono{font-family:"Plex Mono",monospace;font-weight:500;font-stretch:100%;font-size:15px;letter-spacing:0}
+.tile-name a{text-decoration:none}
+.tile-name a:hover{text-decoration:underline}
+.tile-name a::after{content:"";position:absolute;inset:0 0 auto;aspect-ratio:16/10}
+.badge{flex:none;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font:500 12px/18px "Archivo",system-ui,sans-serif;color:var(--ink2);white-space:nowrap}
+.badge-live{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.badge-wip{border-style:dashed}
+.badge-skill{font-family:"Plex Mono",monospace;font-weight:400}
+.tile-kind{margin-left:auto;font:12px "Plex Mono",monospace;color:var(--mute);white-space:nowrap}
+.tile-sum{margin:6px 0 0;font-size:14px;line-height:20px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile-meta{display:flex;flex-wrap:wrap;gap:4px 8px;margin:8px 0 0;font:12px/18px "Plex Mono",monospace;color:var(--mute)}
+.tile-meta a{position:relative;z-index:1;color:var(--ink2)}
+.tile-meta a:hover{color:var(--ink)}
+
 /* install */
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
 .tabs button{flex:none;height:40px;margin-bottom:-1px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink2);font:500 15px "Archivo",system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:color .15s var(--ease),border-color .15s var(--ease)}
@@ -189,6 +238,13 @@ kbd{font-size:12px;line-height:18px;padding:0 6px;border:1px solid var(--line);b
   .group-head p{max-width:none}
 }
 @media (max-width:600px){
+  .chip-row{flex-direction:column;gap:6px}
+  .row-label{padding-top:0;width:auto}
+  .chip-row .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}
+  .chip-row .chips::-webkit-scrollbar{display:none}
+  .filter-right,.filter-right .search{width:100%}
+  .seg{overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .tile-kind{display:none}
   .hero{padding-top:56px}
   .lede{font-size:18px;line-height:28px}
   .nav{gap:16px}

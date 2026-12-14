@@ -104,37 +104,77 @@ ${body}
 
 const slashName = (name, tag = 'span', cls = 'cmd') => `<${tag} class="${cls}"><i class="sl">/</i>${wbr(name)}</${tag}>`;
 
-// ---------- index ----------
+// ---------- index: projects and skills in one grid ----------
+const projects = (readJSON(path.join(ROOT, 'projects.json'), { projects: [] }).projects || []).filter(p => p.id && p.name);
+const pCats = cfg.projectCategories || [];
+const inds = cfg.industries || [];
+const stats = cfg.statuses || [];
+const label = (list, id) => (list.find(x => x.id === id) || { label: id || '' }).label;
+const SOURCE = cfg.sources || {};
+const NOW = Date.now();
+const isNew = iso => iso && NOW - new Date(iso).getTime() < 14 * 864e5;
+
+function items() {
+  const sk = skills.map(s => ({
+    type: 'skill', id: s.name, name: s.name, summary: summaryOf(s), cat: `skill-${s.meta.category}`, catLabel: catLabel(s.meta.category),
+    industry: cfg.skillIndustry || 'design', status: 'live', updatedAt: s.meta.updatedAt || null,
+    href: link(`skills/${s.name}/`), by: authorOf(s).name,
+    thumb: s.meta.previews?.[0] && !/\.(mp4|webm)$/i.test(s.meta.previews[0].src) ? { src: `previews/${s.name}/${s.meta.previews[0].src}`, alt: s.meta.previews[0].alt || '', focus: s.meta.previews[0].focus } : null,
+  }));
+  const pr = projects.map(p => ({
+    type: 'project', id: p.id, name: p.name, summary: p.summary || '', cat: p.category, catLabel: label(pCats, p.category),
+    industry: p.industry || '', status: p.status || 'built', updatedAt: p.updatedAt || null,
+    href: p.url || p.github || null, url: p.url || null, github: p.github || null, source: p.source || null,
+    thumb: p.thumb ? { src: `project-previews/${p.thumb}`, alt: `${p.name}, first screen` } : null,
+  }));
+  return [...pr, ...sk].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+}
+
+function tile(it) {
+  const ext = it.type === 'project' && it.href ? ' target="_blank" rel="noopener"' : '';
+  const media = it.thumb
+    ? `<img src="${esc(it.thumb.src)}" alt="${esc(it.thumb.alt)}" loading="lazy" width="960" height="600"${it.thumb.focus ? ` style="object-position:${esc(it.thumb.focus)}"` : ''}>`
+    : it.type === 'skill'
+      ? `<span class="ph ph-skill"><span class="ph-name"><i class="sl">/</i>${wbr(it.name)}</span><span class="ph-sub">${esc(it.summary)}</span></span>`
+      : `<span class="ph"><span class="ph-name">${esc(it.name)}</span><span class="ph-sub">${esc(it.catLabel)}</span></span>`;
+  const thumb = it.href
+    ? `<a class="tile-img" href="${esc(it.href)}"${ext} tabindex="-1" aria-hidden="true">${media}</a>`
+    : `<span class="tile-img">${media}</span>`;
+  const name = it.type === 'skill' ? `<i class="sl">/</i>${wbr(it.name)}` : esc(it.name);
+  const title = it.href ? `<a href="${esc(it.href)}"${ext}>${name}</a>` : name;
+  const badge = it.type === 'skill' ? '<span class="badge badge-skill">Skill</span>'
+    : `<span class="badge badge-${esc(it.status)}">${esc(label(stats, it.status))}</span>`;
+  const meta = it.type === 'skill'
+    ? [`<span>${esc(it.by)}</span>`]
+    : [it.source ? `<span>${esc(SOURCE[it.source] || it.source)}</span>` : '',
+       it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">Live site</a>` : '',
+       it.github ? `<a href="${esc(it.github)}" target="_blank" rel="noopener">GitHub</a>` : ''].filter(Boolean);
+  const text = [it.name, it.summary, it.catLabel, label(inds, it.industry), it.by || '', it.type].join(' ').toLowerCase();
+  return `<li class="tile" data-type="${it.type}" data-cat="${esc(it.cat)}" data-ind="${esc(it.industry)}" data-status="${esc(it.status)}" data-text="${esc(text)}">
+    ${thumb}
+    ${isNew(it.updatedAt) ? '<span class="new">New</span>' : ''}
+    <div class="tile-cap">
+      <h3 class="tile-name${it.type === 'skill' ? ' mono' : ''}">${title}</h3>
+      ${badge}
+      <span class="tile-kind">${esc(it.catLabel)}</span>
+    </div>
+    <p class="tile-sum">${esc(it.summary)}</p>
+    ${meta.length ? `<p class="tile-meta">${meta.join('<span aria-hidden="true">·</span>')}</p>` : ''}
+  </li>`;
+}
+
 function indexPage() {
-  const withPreview = skills.filter(s => s.meta.previews?.length);
-  const groups = cats.map(c => ({ ...c, items: skills.filter(s => s.meta.category === c.id) })).filter(g => g.items.length);
-  const filterBtns = [`<button type="button" class="chip" aria-pressed="true" data-cat="all">All <span>${skills.length}</span></button>`]
-    .concat(groups.map(g => `<button type="button" class="chip" aria-pressed="false" data-cat="${esc(g.id)}">${esc(g.label)} <span>${g.items.length}</span></button>`)).join('');
-
-  const band = withPreview.map(s => {
-    const p = s.meta.previews[0];
-    return `<a class="plate-card" href="${link(`skills/${s.name}/`)}">
-      <span class="plate-img"><img src="previews/${esc(s.name)}/${esc(p.src)}" alt="${esc(p.alt || '')}" loading="lazy" width="800" height="600" style="object-position:${esc(p.focus || 'center top')}"></span>
-      <span class="plate-cap">${slashName(s.name)}<span>${esc(p.caption || '')}</span></span>
-    </a>`;
-  }).join('');
-
-  const rows = groups.map(g => `
-    <div class="group" data-group="${esc(g.id)}">
-      <div class="group-head"><h3>${esc(g.label)}</h3><p>${esc(g.blurb || '')}</p></div>
-      <ul class="rows">
-        ${g.items.map(s => {
-          const a = authorOf(s);
-          return `<li class="row" data-cat="${esc(g.id)}" data-text="${esc((s.name + ' ' + summaryOf(s) + ' ' + a.name).toLowerCase())}">
-          <a href="${link(`skills/${s.name}/`)}">
-            ${slashName(s.name)}
-            <span class="row-sum">${esc(summaryOf(s))}</span>
-            <span class="row-by">${esc(a.name)}</span>
-            <span class="row-date">${esc(day(s.meta.updatedAt))}</span>
-          </a></li>`;
-        }).join('')}
-      </ul>
-    </div>`).join('');
+  const all = items();
+  const nP = all.filter(i => i.type === 'project').length, nS = all.length - nP;
+  const used = (key, val) => all.some(i => i[key] === val);
+  const btn = (f, v, text, pressed = false, extra = '') => `<button type="button" class="${f === 'type' || f === 'status' ? 'seg-btn' : 'chip'}" data-f="${f}" data-v="${esc(v)}" aria-pressed="${pressed}"${extra}>${text}</button>`;
+  const typeSeg = [btn('type', 'all', `All <span data-count>${all.length}</span>`, true), btn('type', 'project', `Projects <span data-count>${nP}</span>`), btn('type', 'skill', `Skills <span data-count>${nS}</span>`)].join('');
+  const statusSeg = [btn('status', 'all', 'All', true), ...stats.filter(s => used('status', s.id)).map(s => btn('status', s.id, esc(s.label)))].join('');
+  const catChips = [
+    ...pCats.filter(c => used('cat', c.id)).map(c => btn('cat', c.id, `${esc(c.label)} <span data-count></span>`, false, ' data-for="project"')),
+    ...cats.filter(c => used('cat', `skill-${c.id}`)).map(c => btn('cat', `skill-${c.id}`, `<i class="sl">/</i>${esc(c.label)} <span data-count></span>`, false, ' data-for="skill"')),
+  ].join('');
+  const indChips = inds.filter(c => used('industry', c.id)).map(c => btn('ind', c.id, `${esc(c.label)} <span data-count></span>`)).join('');
 
   const body = `
 <section class="wrap hero">
@@ -142,38 +182,38 @@ function indexPage() {
   <div class="hero-side">
     <p class="lede">${esc(cfg.intro)}</p>
     <div class="actions">
-      <a class="btn btn-ink" href="#index">Browse ${skills.length} skills</a>
-      <a class="btn" href="#install">How to install</a>
+      <a class="btn btn-ink" href="#index">Browse ${nP} projects and ${nS} skills</a>
+      <a class="btn" href="#install">How to install a skill</a>
     </div>
-    <p class="meta-line">Last synced from my Claude account ${esc(day(newest))}</p>
+    <p class="meta-line">Skills last synced from my Claude account ${esc(day(newest))}</p>
   </div>
 </section>
 
-${withPreview.length ? `<section class="wrap band" aria-labelledby="made">
-  <div class="band-head">
-    <h2 id="made">Made with these skills</h2>
-    <div class="band-nav"><button type="button" class="icon-btn" data-scroll="-1" aria-label="Previous">${ICON.left}</button><button type="button" class="icon-btn" data-scroll="1" aria-label="Next">${ICON.right}</button></div>
-  </div>
-  <div class="plates" tabindex="0" aria-label="Previews">${band}</div>
-</section>` : ''}
-
 <section class="wrap sect" id="index" aria-labelledby="index-h">
-  <div class="sect-head">
-    <h2 id="index-h">Index</h2>
-    <div class="tools">
-      <div class="chips" role="group" aria-label="Category">${filterBtns}</div>
-      <label class="search"><span class="vh">Search skills</span>${ICON.search}<input id="q" type="search" placeholder="Search" autocomplete="off"><kbd>/</kbd></label>
+  <h2 id="index-h" class="vh">Index</h2>
+  <div class="filters">
+    <div class="filter-top">
+      <div class="seg" role="group" aria-label="Type">${typeSeg}</div>
+      <div class="filter-right">
+        <label class="search"><span class="vh">Search projects and skills</span>${ICON.search}<input id="q" type="search" placeholder="Search" autocomplete="off"><kbd>/</kbd></label>
+        <div class="seg seg-sm" role="group" aria-label="Status"><span class="seg-label">Status</span>${statusSeg}</div>
+      </div>
+    </div>
+    <div class="chip-rows">
+      <div class="chip-row" role="group" aria-label="Category"><span class="row-label">Category</span><div class="chips">${catChips}</div></div>
+      <div class="chip-row" role="group" aria-label="Industry"><span class="row-label">Industry</span><div class="chips">${indChips}</div></div>
     </div>
   </div>
-  <div class="index">${rows}</div>
-  <p class="empty" hidden>No skill matches that. Try a shorter word.</p>
+  <p class="result-line" aria-live="polite"><span id="shown">${all.length}</span> shown <button type="button" class="reset" hidden>Clear filters</button></p>
+  <ul class="grid">${all.map(tile).join('')}</ul>
+  <p class="empty" hidden>Nothing matches these filters. Try clearing one.</p>
 </section>
 
 <section class="wrap sect" id="install" aria-labelledby="install-h">
-  <div class="sect-head"><h2 id="install-h">Install</h2><p class="sect-sub">One folder works in every agent that reads SKILL.md. Each skill page has the exact commands.</p></div>
+  <div class="sect-head"><h2 id="install-h">Install a skill</h2><p class="sect-sub">One folder works in every agent that reads SKILL.md. Each skill page has the exact commands.</p></div>
   ${installTable(null)}
 </section>`;
-  return page({ title: `${cfg.owner} · Skills`, desc: cfg.intro, depth: 0, body, canonical: '' });
+  return page({ title: `${cfg.owner} · Projects & skills`, desc: cfg.intro, depth: 0, body, canonical: '' });
 }
 
 // ---------- install ----------
@@ -361,6 +401,10 @@ for (const [from, to] of fontSrc) { const f = path.join(nm, from); if (fs.exists
 for (const f of ['site.css', 'site.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(DIST, 'assets', f));
 
 write('index.html', indexPage());
+for (const p of projects) if (p.thumb) {
+  const from = path.join(ROOT, 'project-previews', p.thumb);
+  if (fs.existsSync(from)) write(`project-previews/${p.thumb}`, fs.readFileSync(from)); else console.warn(`! missing project preview ${p.thumb}`);
+}
 skills.forEach((s, i) => {
   write(`skills/${s.name}/index.html`, skillPage(s, i));
   if (!PREVIEW) write(`skills/${s.name}/SKILL.md`, s.raw);
@@ -390,10 +434,11 @@ write('catalog.json', JSON.stringify({
     source: s.meta.source || null, updatedAt: s.meta.updatedAt || null, needs: s.meta.needs || [],
     page: `${base}skills/${s.name}/`, skillMd: `${base}skills/${s.name}/SKILL.md`, zip: DOWNLOADS ? `${base}downloads/${s.name}.zip` : null,
   })),
+  projects: projects.map(p => ({ ...p, thumb: p.thumb ? `${base}project-previews/${p.thumb}` : null })),
 }, null, 2));
 if (cfg.siteUrl) {
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${esc(base)}</loc></url>\n${skills.map(s => `<url><loc>${esc(base)}skills/${s.name}/</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 }
 const drafts = all.filter(s => s.meta.status !== 'published').map(s => s.name);
-console.log(`Built ${skills.length} skill pages into dist/${drafts.length ? ` (drafts not published: ${drafts.join(', ')})` : ''}`);
+console.log(`Built ${skills.length} skill pages and an index of ${projects.length} projects into dist/${drafts.length ? ` (drafts not published: ${drafts.join(', ')})` : ''}`);

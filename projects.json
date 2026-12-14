@@ -1,0 +1,746 @@
+{
+  "projects": [
+    {
+      "id": "terik",
+      "name": "TERIK",
+      "summary": "Solar panels for homes in Greater Jakarta, with a savings calculator and a sun clock you drag.",
+      "category": "landing",
+      "industry": "energy",
+      "status": "live",
+      "url": "https://terik.vercel.app",
+      "source": "code",
+      "updatedAt": "2026-12-13T07:22:14Z",
+      "thumb": "terik.jpg"
+    },
+    {
+      "id": "kaelo",
+      "name": "Kaelo",
+      "summary": "Landing page for AI operators that handle back-office work and ask before they act.",
+      "category": "landing",
+      "industry": "ai",
+      "status": "live",
+      "url": "https://kaelo-mu.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-12-14T03:24:15Z",
+      "thumb": "kaelo.jpg"
+    },
+    {
+      "id": "teduh",
+      "name": "Teduh",
+      "summary": "Landing page for a rain-sound app made from field recordings in Java and Bali.",
+      "category": "landing",
+      "industry": "nature",
+      "status": "live",
+      "url": "https://teduh-ten.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-12-09T10:54:03Z",
+      "thumb": "teduh.jpg"
+    },
+    {
+      "id": "sable",
+      "name": "Sable",
+      "summary": "A fictional hi-fi maison where sand patterns answer to sound.",
+      "category": "scroll3d",
+      "industry": "retail",
+      "status": "live",
+      "url": "https://sable-maison.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-12-09T10:40:29Z",
+      "thumb": "sable.jpg"
+    },
+    {
+      "id": "axela-tour",
+      "name": "Axela Tour",
+      "summary": "Bali tour site with day trips, a 4D3N package and booking through WhatsApp.",
+      "category": "landing",
+      "industry": "travel",
+      "status": "live",
+      "url": "https://axela-tour.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-12-08T07:23:17Z",
+      "thumb": "axela.jpg"
+    },
+    {
+      "id": "relay-agent-ops",
+      "name": "Relay Agent Ops",
+      "summary": "Ops dashboard for AI agents: runs, success rate, spend and alerts.",
+      "category": "dashboard",
+      "industry": "ai",
+      "status": "live",
+      "url": "https://relay-agent-ops.vercel.app",
+      "source": "code",
+      "updatedAt": "2026-12-07T17:27:05Z",
+      "thumb": "relay-agent-ops.jpg"
+    },
+    {
+      "id": "brankas-wallet",
+      "name": "Brankas Wallet",
+      "summary": "Crypto wallet app, every flow laid out screen by screen.",
+      "category": "app",
+      "industry": "finance",
+      "status": "live",
+      "url": "https://brankas-wallet.vercel.app",
+      "updatedAt": "2026-12-07T10:04:08Z",
+      "thumb": "brankas-wallet.jpg"
+    },
+    {
+      "id": "oracle-forecast",
+      "name": "Oracle Forecast",
+      "summary": "Crypto price forecast with Monte Carlo ranges and an AI prediction model.",
+      "category": "dashboard",
+      "industry": "finance",
+      "status": "live",
+      "url": "https://oracle-forecast.vercel.app",
+      "source": "code",
+      "updatedAt": "2026-12-07T05:17:50Z",
+      "thumb": "oracle-forecast.jpg"
+    },
+    {
+      "id": "komorebi",
+      "name": "Komorebi",
+      "summary": "A cozy, Ghibli-style AI website builder told as a storybook.",
+      "category": "landing",
+      "industry": "ai",
+      "status": "live",
+      "url": "https://komorebiai.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-12-03T07:51:35Z",
+      "thumb": "komorebi.jpg"
+    },
+    {
+      "id": "saku",
+      "name": "Saku",
+      "summary": "Personal expense tracker PWA that works offline and saves to Google Sheets.",
+      "category": "app",
+      "industry": "finance",
+      "status": "live",
+      "url": "https://saku-virid.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-11-30T15:13:34Z",
+      "thumb": "saku.jpg"
+    },
+    {
+      "id": "jastipin",
+      "name": "Jastipin",
+      "summary": "Back office for personal shoppers to track buyers, items and profit per trip.",
+      "category": "app",
+      "industry": "retail",
+      "status": "live",
+      "url": "https://jastiperr.vercel.app",
+      "source": "both",
+      "updatedAt": "2026-11-30T09:19:41Z",
+      "thumb": "jastipin.jpg"
+    },
+    {
+      "id": "artemis",
+      "name": "Artemis Moon Journey",
+      "summary": "Scroll-driven 3D journey through NASA’s Artemis missions, from the launch pad to the lunar South Pole.",
+      "category": "scroll3d",
+      "industry": "space",
+      "status": "live",
+      "url": "https://nasa-arthemis.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-11-21T11:31:57Z"
+    },
+    {
+      "id": "audi-f1",
+      "name": "Audi F1 R26",
+      "summary": "Landing page concept for the Audi F1 team and its R26 car.",
+      "category": "scroll3d",
+      "industry": "auto",
+      "status": "live",
+      "url": "https://audi-f1-five.vercel.app",
+      "github": "https://github.com/TXSochi/Audi-F1-",
+      "source": "chat",
+      "updatedAt": "2026-11-11T08:45:37Z"
+    },
+    {
+      "id": "redbull-racing",
+      "name": "Red Bull Racing",
+      "summary": "F1 team site concept with a scroll hero, a garage-to-track film and a merch store.",
+      "category": "scroll3d",
+      "industry": "auto",
+      "status": "live",
+      "url": "https://redbull-f1-amber.vercel.app",
+      "github": "https://github.com/TXSochi/Redbull-F1",
+      "source": "chat",
+      "updatedAt": "2026-11-11T08:44:22Z"
+    },
+    {
+      "id": "hera-residence",
+      "name": "Hera Residence No. 88",
+      "summary": "Luxury villa walkthrough that moves room by room as you scroll.",
+      "category": "scroll3d",
+      "industry": "property",
+      "status": "live",
+      "url": "https://hera-realestate.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-11-04T06:21:19Z"
+    },
+    {
+      "id": "louvre-manteaux",
+      "name": "LOUVRE Manteaux",
+      "summary": "Leather coat store with the product in 3D.",
+      "category": "ecommerce",
+      "industry": "retail",
+      "status": "live",
+      "url": "https://louvre-store.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-10-28T10:47:51Z"
+    },
+    {
+      "id": "eyeg",
+      "name": "EyeG",
+      "summary": "Eyewear store with glasses you turn in 3D.",
+      "category": "ecommerce",
+      "industry": "retail",
+      "status": "live",
+      "url": "https://eyeg-store.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-10-27T08:28:52Z"
+    },
+    {
+      "id": "nimbra",
+      "name": "NIMBRA",
+      "summary": "Puffer jacket store with the product in 3D.",
+      "category": "ecommerce",
+      "industry": "retail",
+      "status": "live",
+      "url": "https://nimbra-store.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-10-27T08:27:17Z"
+    },
+    {
+      "id": "m-workspace",
+      "name": "M Workspace",
+      "summary": "An isometric 3D office where my AI agents sit and work.",
+      "category": "dashboard",
+      "industry": "ai",
+      "status": "live",
+      "url": "https://agent-m-gamma.vercel.app",
+      "source": "chat",
+      "updatedAt": "2026-10-27T09:01:53Z"
+    },
+    {
+      "id": "kirimo-logistic",
+      "name": "Kirimo Logistic",
+      "summary": "Interactive 3D site for a logistics company.",
+      "category": "scroll3d",
+      "industry": "logistics",
+      "status": "live",
+      "url": "https://kirimo-logistic.vercel.app",
+      "updatedAt": "2026-10-18T13:04:04Z"
+    },
+    {
+      "id": "heron-logistic",
+      "name": "Heron Logistic",
+      "summary": "3D site for a logistics company.",
+      "category": "scroll3d",
+      "industry": "logistics",
+      "status": "live",
+      "url": "https://heron-logistic.vercel.app",
+      "updatedAt": "2026-10-15T12:33:09Z"
+    },
+    {
+      "id": "eco-receipt",
+      "name": "ECO Receipt",
+      "summary": "Photograph a receipt and see the carbon footprint of every item. Built for the AI Builder Cup.",
+      "category": "app",
+      "industry": "energy",
+      "status": "live",
+      "url": "https://eco-receipt-fcb2f.web.app",
+      "github": "https://github.com/TXSochi/ECO-Receipt",
+      "source": "chat",
+      "updatedAt": "2026-10-17T16:28:28Z",
+      "thumb": "eco-receipt.jpg"
+    },
+    {
+      "id": "latent-studio",
+      "name": "Latent",
+      "summary": "Landing page for an AI-native creative studio.",
+      "category": "landing",
+      "industry": "ai",
+      "status": "live",
+      "url": "https://ai-studio-five-drab.vercel.app",
+      "github": "https://github.com/TXSochi/AI-Studio",
+      "updatedAt": "2026-10-05T11:47:26Z",
+      "thumb": "ai-studio.jpg"
+    },
+    {
+      "id": "port1",
+      "name": "Port1",
+      "summary": "Playful, colorful portfolio.",
+      "category": "portfolio",
+      "industry": "personal",
+      "status": "live",
+      "url": "https://hellomichael.vercel.app",
+      "github": "https://github.com/TXSochi/Port1",
+      "updatedAt": "2026-10-07T08:44:32Z",
+      "thumb": "port1.jpg"
+    },
+    {
+      "id": "port2",
+      "name": "Port2",
+      "summary": "Editorial portfolio, the one on michaelc.site.",
+      "category": "portfolio",
+      "industry": "personal",
+      "status": "live",
+      "url": "https://www.michaelc.site",
+      "github": "https://github.com/TXSochi/Port2",
+      "updatedAt": "2026-10-27T09:57:03Z",
+      "thumb": "port2.jpg"
+    },
+    {
+      "id": "port3",
+      "name": "Port3",
+      "summary": "Portfolio built with GSAP and WebGL.",
+      "category": "portfolio",
+      "industry": "personal",
+      "status": "live",
+      "url": "https://port3-gasp.vercel.app",
+      "github": "https://github.com/TXSochi/Port3",
+      "updatedAt": "2026-10-01T04:04:48Z"
+    },
+    {
+      "id": "port4",
+      "name": "Port4",
+      "summary": "Portfolio as a big project index on a canvas.",
+      "category": "portfolio",
+      "industry": "personal",
+      "status": "live",
+      "url": "https://www.himichael.fun",
+      "source": "chat",
+      "updatedAt": "2026-11-30T09:50:20Z",
+      "thumb": "port4.jpg"
+    },
+    {
+      "id": "valoris",
+      "name": "Valoris",
+      "summary": "Private freight and luxury logistics site.",
+      "category": "landing",
+      "industry": "logistics",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "nusa-jelajah",
+      "name": "Nusa Jelajah",
+      "summary": "First version of a travel tour landing page.",
+      "category": "landing",
+      "industry": "travel",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "interstellar",
+      "name": "Interstellar",
+      "summary": "Black hole web concept, first made as EVENT HORIZON for a 3D web contest.",
+      "category": "scroll3d",
+      "industry": "space",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "max-verstappen",
+      "name": "Max Verstappen",
+      "summary": "Driver site concept for Max Verstappen.",
+      "category": "landing",
+      "industry": "auto",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "spiderman-vs-venom",
+      "name": "Spider-Man vs Venom",
+      "summary": "Marvel fan site concept with the two characters face to face.",
+      "category": "scroll3d",
+      "industry": "entertainment",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "sylva",
+      "name": "SYLVA",
+      "summary": "3D forest scroll site, my take on the ibi.cash reference.",
+      "category": "scroll3d",
+      "industry": "nature",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "stratos",
+      "name": "STRATOS",
+      "summary": "Cinematic sky scroll concept.",
+      "category": "scroll3d",
+      "industry": "nature",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "kiri-ryokan",
+      "name": "KIRI Mountain Ryokan",
+      "summary": "Mountain ryokan site where the camera walks from forest to gate to room.",
+      "category": "scroll3d",
+      "industry": "travel",
+      "status": "wip",
+      "source": "chat"
+    },
+    {
+      "id": "umbra",
+      "name": "UMBRA Desert Retreat",
+      "summary": "Desert retreat site with a scroll-driven camera fly-through.",
+      "category": "scroll3d",
+      "industry": "travel",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "kuusi-sauna",
+      "name": "Kuusi Sauna",
+      "summary": "Sauna retreat concept, also called Embervale.",
+      "category": "landing",
+      "industry": "nature",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "atlas-of-small-worlds",
+      "name": "Atlas of Small Worlds",
+      "summary": "Web design concept.",
+      "category": "landing",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "biora",
+      "name": "BIORA",
+      "summary": "Web design concept.",
+      "category": "landing",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "dhl-shipment-journey",
+      "name": "DHL Shipment Journey",
+      "summary": "A parcel’s trip told as a 3D scroll, as a concept for DHL.",
+      "category": "scroll3d",
+      "industry": "logistics",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "sentra",
+      "name": "Sentra",
+      "summary": "Landing page for an AI agent that answers WhatsApp, Instagram and web chat for Indonesian businesses.",
+      "category": "landing",
+      "industry": "ai",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "matomo-redesign",
+      "name": "Matomo redesign",
+      "summary": "Website redesign concept for Matomo analytics.",
+      "category": "landing",
+      "industry": "business",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "hiera",
+      "name": "Hiera",
+      "summary": "Luxury house that builds itself stage by stage as you scroll.",
+      "category": "scroll3d",
+      "industry": "property",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "alderra",
+      "name": "Alderra Residences",
+      "summary": "Residential tower shown in 3D.",
+      "category": "scroll3d",
+      "industry": "property",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "serena-hills",
+      "name": "Serena Hills",
+      "summary": "Villa site concept, also called Villa Serena.",
+      "category": "scroll3d",
+      "industry": "property",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "cassa-one",
+      "name": "Cassa One",
+      "summary": "Housing estate site with a hold-to-build hero and a 3D walkthrough.",
+      "category": "scroll3d",
+      "industry": "property",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "halcyon-shore",
+      "name": "Halcyon Shore",
+      "summary": "Twin-tower apartments where you pick your view.",
+      "category": "scroll3d",
+      "industry": "property",
+      "status": "wip",
+      "source": "chat"
+    },
+    {
+      "id": "walk-the-plan",
+      "name": "Walk the Plan",
+      "summary": "A house walkthrough built from a floor plan.",
+      "category": "scroll3d",
+      "industry": "property",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "cartbase",
+      "name": "Cartbase",
+      "summary": "Omnichannel commerce app.",
+      "category": "saas",
+      "industry": "retail",
+      "status": "wip",
+      "source": "both"
+    },
+    {
+      "id": "runion",
+      "name": "Runion",
+      "summary": "Running app PWA for events and community.",
+      "category": "app",
+      "industry": "health",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "ukurkos",
+      "name": "UkurKos",
+      "summary": "Measure a rented room with AR before you move in.",
+      "category": "app",
+      "industry": "property",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "orbit-reminder",
+      "name": "Orbit Reminder",
+      "summary": "Reminder app for Android.",
+      "category": "app",
+      "industry": "business",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "pintu-kesehatan-pria",
+      "name": "Pintu Kesehatan Pria",
+      "summary": "Screening PWA for men’s health.",
+      "category": "app",
+      "industry": "health",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "nexus-crm",
+      "name": "Nexus CRM",
+      "summary": "Sales dashboard, built from a Figma design.",
+      "category": "dashboard",
+      "industry": "business",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "depot-siege",
+      "name": "Depot Siege",
+      "summary": "First-person shooter that runs in the browser.",
+      "category": "app",
+      "industry": "entertainment",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "nuvia",
+      "name": "Nuvia",
+      "summary": "Telehealth app. SaaS series 01.",
+      "category": "saas",
+      "industry": "health",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "forma",
+      "name": "Forma",
+      "summary": "3D desk configurator. SaaS series 03.",
+      "category": "saas",
+      "industry": "retail",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "vitae",
+      "name": "Vitae",
+      "summary": "Clinical intake portal. SaaS series 04.",
+      "category": "saas",
+      "industry": "health",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "signo",
+      "name": "Signo",
+      "summary": "Approval workspace for design assets. SaaS series 05.",
+      "category": "saas",
+      "industry": "business",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "lectra",
+      "name": "Lectra",
+      "summary": "Document extraction tool. SaaS series 06.",
+      "category": "saas",
+      "industry": "business",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "vaia",
+      "name": "Vaia",
+      "summary": "Biomarker analytics hub. SaaS series 07.",
+      "category": "saas",
+      "industry": "health",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "ledger-os",
+      "name": "Ledger OS",
+      "summary": "AI workflow workspace. SaaS series 08.",
+      "category": "saas",
+      "industry": "ai",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "pulsegrid",
+      "name": "Pulsegrid",
+      "summary": "Analytics dashboard with an AI copilot. SaaS series 09.",
+      "category": "saas",
+      "industry": "ai",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "estaire",
+      "name": "Estaire",
+      "summary": "3D property configurator for Villa 88. SaaS series 10.",
+      "category": "saas",
+      "industry": "property",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "port5",
+      "name": "Port5",
+      "summary": "Sky Arc portfolio.",
+      "category": "portfolio",
+      "industry": "personal",
+      "status": "built"
+    },
+    {
+      "id": "portfolio-glass",
+      "name": "Portfolio glass",
+      "summary": "Portfolio in a glass style.",
+      "category": "portfolio",
+      "industry": "personal",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "motion-cv",
+      "name": "Motion CV",
+      "summary": "My CV as a motion piece.",
+      "category": "portfolio",
+      "industry": "personal",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "e-health-case-study",
+      "name": "E-Health PWA case study",
+      "summary": "Case study page for an e-health PWA.",
+      "category": "portfolio",
+      "industry": "health",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "how-cars-work",
+      "name": "How Cars Work",
+      "summary": "3D Shorts series on how cars work, ten episodes planned.",
+      "category": "media",
+      "industry": "education",
+      "status": "wip",
+      "source": "chat"
+    },
+    {
+      "id": "how-planes-fly",
+      "name": "How planes fly",
+      "summary": "3D explainer video on how a plane flies.",
+      "category": "media",
+      "industry": "education",
+      "status": "wip",
+      "source": "chat"
+    },
+    {
+      "id": "ketukan-jam-tiga",
+      "name": "Ketukan Jam Tiga",
+      "summary": "AI-made horror Short.",
+      "category": "media",
+      "industry": "entertainment",
+      "status": "wip",
+      "source": "chat"
+    },
+    {
+      "id": "avatar-3d",
+      "name": "3D avatar",
+      "summary": "A 3D avatar of me, with a GLB file.",
+      "category": "media",
+      "industry": "personal",
+      "status": "built",
+      "source": "chat"
+    },
+    {
+      "id": "brick-figure",
+      "name": "Brick figure",
+      "summary": "A brick-built figure of me.",
+      "category": "media",
+      "industry": "personal",
+      "status": "wip",
+      "source": "chat"
+    },
+    {
+      "id": "curved-cloud-sofa",
+      "name": "Curved Cloud Sofa",
+      "summary": "3D sofa asset to sell on Fab.",
+      "category": "media",
+      "industry": "retail",
+      "status": "wip",
+      "source": "chat"
+    },
+    {
+      "id": "h145-rotor-study",
+      "name": "H145 Rotor Study",
+      "summary": "3D study of a helicopter rotor.",
+      "category": "media",
+      "industry": "education",
+      "status": "built",
+      "source": "chat"
+    }
+  ]
+}

@@ -67,6 +67,15 @@ For a changed skill, compare the new SKILL.md with the page (`git diff skills/<n
 2. `git push`. Vercel builds and deploys in about a minute.
 3. Tell Mike what went live, with the links to the new or changed pages (`<siteUrl>/skills/<name>/`), and which skills are still drafts and why.
 
+## Add or update a project
+
+The home page also lists Mike's projects, from `projects.json`. When Mike asks to add or change a project, or a run of this skill comes after he shipped something new:
+
+1. Add or edit one object in `projects.json` (fields are in the README). Ask Mike for anything you cannot see yourself: the category, the industry, and whether it is live, a prototype or in progress.
+2. `url` only for a public live address. `github` only for a public repository. Never list client or employer work, because the site is public.
+3. Thumbnail: a 960 × 600 JPG in `project-previews/`, ideally the Behance cover or a desktop frame from /mockup-preview. No picture is fine; the card then shows a name plate.
+4. Set `updatedAt` to the date of the last deploy, then build and check the grid as in step 6.
+
 ## Rules
 
 - The skill folder in `skills/` is always a straight copy of the account version. Page text lives in `meta/`, never in the skill folder.

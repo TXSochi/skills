@@ -1,6 +1,6 @@
-# Skills
+# Projects & skills
 
-The catalogue of Claude skills I use for design work, built as a static site. Each skill gets a page with what it does, how to use it, who made it, a preview, a ZIP download and install steps for Claude, Claude Code, Gemini, ChatGPT and Codex.
+One index of everything I have made with Claude: my projects and the Claude skills I use for design work, built as a static site. The home page is a filterable grid (type, category, industry, status, search). Each skill also gets its own page with what it does, how to use it, who made it, a preview, a ZIP download and install steps for Claude, Claude Code, Gemini, ChatGPT and Codex.
 
 © Michael C
 
@@ -10,6 +10,8 @@ The catalogue of Claude skills I use for design work, built as a static site. Ea
 skills/<name>/          the skill exactly as it is in my Claude account (SKILL.md + its files)
 meta/<name>.json        what the page shows: summary, author, how to use, previews, status
 previews/<name>/        pictures or videos of what the skill made
+projects.json           every project on the index (one entry each, see below)
+project-previews/       16:10 thumbnails for projects, named in projects.json
 site.config.json        site title, URL, repo link and the category list
 scripts/sync-from-claude.mjs   copies skills from my Claude account into skills/
 scripts/build.mjs       builds dist/: pages, ZIP and .skill downloads, catalog.json, sitemap
@@ -61,6 +63,25 @@ From then on, every push deploys.
 | `installFromSource` | install command from the original repo, for third-party skills |
 | `previews` | `{ "src", "alt", "caption", "focus" }`, files in `previews/<name>/` |
 | `skillId`, `updatedAt` | filled in by the sync |
+
+## projects.json
+
+One object per project in the `projects` list. Projects have no page of their own; the card links to the live site, or to GitHub when there is no live site.
+
+| Field | What it is |
+| --- | --- |
+| `id` | short unique slug, such as `teduh` |
+| `name`, `summary` | card title and one plain sentence |
+| `category` | one of `projectCategories` in `site.config.json` (landing, scroll3d, ecommerce, app, saas, dashboard, portfolio, media) |
+| `industry` | one of `industries` in `site.config.json` |
+| `status` | `live`, `built` (shown as Prototype) or `wip` (In progress) |
+| `url` | the live address, only when it is public |
+| `github` | only for a public repository; leave private repos out |
+| `source` | `chat`, `code` or `both` (Claude chat, Claude Code, or both) |
+| `updatedAt` | ISO date of the last deploy; sorts the grid and shows "New" for 14 days |
+| `thumb` | file in `project-previews/`, 960 × 600 JPG. Leave it out and the card shows a plain name plate |
+
+Client and employer work stays out of this file, because the site is public.
 
 ## Licenses
 

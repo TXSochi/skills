@@ -1,11 +1,11 @@
 {
-  "title": "Skills",
+  "title": "Projects & skills",
   "owner": "Michael C",
   "ownerUrl": "https://michaelc.site",
   "siteUrl": "https://michaelc-skills.vercel.app",
   "repo": "https://github.com/TXSochi/skills",
-  "headline": "Skills I run in Claude",
-  "intro": "Playbooks for showcase mockups, motion, Figma handoff and 3D sites. Each one is a plain SKILL.md folder, so it also installs in Gemini, ChatGPT and Codex.",
+  "headline": "Everything I’ve made with Claude",
+  "intro": "My projects and the skills behind them, in one index. Filter by type, category, industry or status, or search by name.",
   "categories": [
     {
       "id": "showcase",
@@ -37,5 +37,125 @@
       "label": "House rules",
       "blurb": "Short standing rules Claude reads with the others"
     }
-  ]
+  ],
+  "projectCategories": [
+    {
+      "id": "landing",
+      "label": "Landing pages"
+    },
+    {
+      "id": "scroll3d",
+      "label": "3D & scroll"
+    },
+    {
+      "id": "ecommerce",
+      "label": "E-commerce"
+    },
+    {
+      "id": "app",
+      "label": "Apps"
+    },
+    {
+      "id": "saas",
+      "label": "SaaS"
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboards"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio"
+    },
+    {
+      "id": "media",
+      "label": "Video & 3D assets"
+    }
+  ],
+  "industries": [
+    {
+      "id": "ai",
+      "label": "AI & tech"
+    },
+    {
+      "id": "design",
+      "label": "Design tools"
+    },
+    {
+      "id": "property",
+      "label": "Real estate"
+    },
+    {
+      "id": "retail",
+      "label": "Fashion & retail"
+    },
+    {
+      "id": "travel",
+      "label": "Travel & stay"
+    },
+    {
+      "id": "finance",
+      "label": "Finance"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    },
+    {
+      "id": "logistics",
+      "label": "Logistics"
+    },
+    {
+      "id": "auto",
+      "label": "Motorsport"
+    },
+    {
+      "id": "nature",
+      "label": "Nature & calm"
+    },
+    {
+      "id": "space",
+      "label": "Space"
+    },
+    {
+      "id": "business",
+      "label": "Business tools"
+    },
+    {
+      "id": "entertainment",
+      "label": "Entertainment"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "energy",
+      "label": "Energy & climate"
+    },
+    {
+      "id": "personal",
+      "label": "Personal"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "live",
+      "label": "Live"
+    },
+    {
+      "id": "built",
+      "label": "Prototype"
+    },
+    {
+      "id": "wip",
+      "label": "In progress"
+    }
+  ],
+  "sources": {
+    "chat": "Claude chat",
+    "code": "Claude Code",
+    "both": "Claude chat + Code"
+  },
+  "skillIndustry": "design"
 }
