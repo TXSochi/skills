@@ -41,6 +41,12 @@ A new skill arrives as a draft. It goes live once its `meta/<name>.json` has `"s
 
 Words that must never reach the public site (client names, for example) go one per line in `.private-words`. The file is git-ignored; the sync flags any skill that contains them.
 
+## Password
+
+`middleware.js` puts a password pop-up in front of every page. The password is only in the Vercel environment variable `SITE_PASSWORD` (Project Settings › Environment Variables, for Production and Preview), never in this repo. Without it the pop-up says the password is not set up and nobody gets in. A correct entry is remembered for 30 days; changing `SITE_PASSWORD` signs everyone out. Vercel reads the variable at deploy time, so redeploy after changing it.
+
+The repository itself is public, so `projects.json` and the skills stay readable on GitHub.
+
 ## First deploy
 
 1. Create a GitHub repository and push this folder to it.
