@@ -97,6 +97,10 @@
       if (f === 'cat' || f === 'ind') state[f] = state[f] === v ? null : v;
       else state[f] = v;
       if (f === 'type' && state.cat) { const cb = btns.find(x => x.dataset.f === 'cat' && x.dataset.v === state.cat); if (cb?.dataset.for && v !== 'all' && cb.dataset.for !== v) state.cat = null; }
+      if (f === 'type') {  // switching type should not land on an empty grid
+        const w = words();
+        for (const k of ['ind', 'status']) if (!tiles.some(t => match(t, state, w))) state[k] = k === 'status' ? 'all' : null;
+      }
       apply();
     });
     reset?.addEventListener('click', () => { state.type = 'all'; state.status = 'all'; state.cat = null; state.ind = null; if (q) q.value = ''; apply(); });

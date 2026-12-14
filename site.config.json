@@ -41,35 +41,43 @@
   "projectCategories": [
     {
       "id": "landing",
-      "label": "Landing pages"
+      "label": "Landing pages",
+      "one": "Landing page"
     },
     {
       "id": "scroll3d",
-      "label": "3D & scroll"
+      "label": "3D & scroll",
+      "one": "3D & scroll"
     },
     {
       "id": "ecommerce",
-      "label": "E-commerce"
+      "label": "E-commerce",
+      "one": "E-commerce"
     },
     {
       "id": "app",
-      "label": "Apps"
+      "label": "Apps",
+      "one": "App"
     },
     {
       "id": "saas",
-      "label": "SaaS"
+      "label": "SaaS",
+      "one": "SaaS"
     },
     {
       "id": "dashboard",
-      "label": "Dashboards"
+      "label": "Dashboards",
+      "one": "Dashboard"
     },
     {
       "id": "portfolio",
-      "label": "Portfolio"
+      "label": "Portfolio",
+      "one": "Portfolio"
     },
     {
       "id": "media",
-      "label": "Video & 3D assets"
+      "label": "Video & 3D assets",
+      "one": "Video & 3D asset"
     }
   ],
   "industries": [

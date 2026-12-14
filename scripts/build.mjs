@@ -122,7 +122,7 @@ function items() {
     thumb: s.meta.previews?.[0] && !/\.(mp4|webm)$/i.test(s.meta.previews[0].src) ? { src: `previews/${s.name}/${s.meta.previews[0].src}`, alt: s.meta.previews[0].alt || '', focus: s.meta.previews[0].focus } : null,
   }));
   const pr = projects.map(p => ({
-    type: 'project', id: p.id, name: p.name, summary: p.summary || '', cat: p.category, catLabel: label(pCats, p.category),
+    type: 'project', id: p.id, name: p.name, summary: p.summary || '', cat: p.category, catLabel: (pCats.find(c => c.id === p.category) || {}).one || label(pCats, p.category),
     industry: p.industry || '', status: p.status || 'built', updatedAt: p.updatedAt || null,
     href: p.url || p.github || null, url: p.url || null, github: p.github || null, source: p.source || null,
     thumb: p.thumb ? { src: `project-previews/${p.thumb}`, alt: `${p.name}, first screen` } : null,
@@ -147,7 +147,6 @@ function tile(it) {
   const meta = it.type === 'skill'
     ? [`<span>${esc(it.by)}</span>`]
     : [it.source ? `<span>${esc(SOURCE[it.source] || it.source)}</span>` : '',
-       it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">Live site</a>` : '',
        it.github ? `<a href="${esc(it.github)}" target="_blank" rel="noopener">GitHub</a>` : ''].filter(Boolean);
   const text = [it.name, it.summary, it.catLabel, label(inds, it.industry), it.by || '', it.type].join(' ').toLowerCase();
   return `<li class="tile" data-type="${it.type}" data-cat="${esc(it.cat)}" data-ind="${esc(it.industry)}" data-status="${esc(it.status)}" data-text="${esc(text)}">
