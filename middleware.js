@@ -12,7 +12,8 @@ export const config = {
 };
 
 const COOKIE = 'mc_gate';
-const UNLOCK = '/__unlock';
+// trailingSlash is on in vercel.json, so post to the slash form and accept both.
+const UNLOCK = '/__unlock/';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 async function sha256(text) {
@@ -134,7 +135,7 @@ export default async function middleware(request) {
   // Trim so a space or line break pasted into Vercel, or typed on a phone, doesn't lock you out.
   const secret = (process.env.SITE_PASSWORD || '').trim();
 
-  if (url.pathname === UNLOCK && request.method === 'POST') {
+  if ((url.pathname === UNLOCK || url.pathname === '/__unlock') && request.method === 'POST') {
     let pw = '', to = '/';
     let parsed = false;
     try {
