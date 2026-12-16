@@ -106,7 +106,7 @@ label{display:block;margin-bottom:8px;font-size:13px;color:var(--mute)}
       <input type="hidden" name="to" value="${esc(to)}">
       <label for="pw">Password</label>
       <div class="field">
-        <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus${unset ? ' disabled' : ''}${error ? ' aria-invalid="true" aria-describedby="err"' : ''}>
+        <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required autofocus${unset ? ' disabled' : ''}${error ? ' aria-invalid="true" aria-describedby="err"' : ''}>
         <button type="button" class="show" aria-controls="pw" aria-pressed="false">Show</button>
       </div>
       ${error ? '<p class="err" id="err" role="alert">That password is not right. Try again.</p>' : ''}
@@ -131,17 +131,25 @@ document.querySelector('.show').addEventListener('click', function () {
 
 export default async function middleware(request) {
   const url = new URL(request.url);
-  const secret = process.env.SITE_PASSWORD || '';
+  // Trim so a space or line break pasted into Vercel, or typed on a phone, doesn't lock you out.
+  const secret = (process.env.SITE_PASSWORD || '').trim();
 
   if (url.pathname === UNLOCK && request.method === 'POST') {
     let pw = '', to = '/';
+    let parsed = false;
     try {
-      const form = await request.formData();
-      pw = String(form.get('password') || '');
+      // A browser form posts urlencoded text; read it as text so it works the same in every runtime.
+      const type = request.headers.get('content-type') || '';
+      const form = type.includes('multipart/') ? await request.formData() : new URLSearchParams(await request.text());
+      pw = String(form.get('password') || '').trim();
       to = safePath(String(form.get('to') || '/'));
+      parsed = true;
     } catch {}
     if (!secret) return gate({ to, unset: true });
-    if (!pw || !sameText(await token(pw), await token(secret))) return gate({ to, error: true });
+    const ok = !!pw && sameText(await token(pw), await token(secret));
+    // Never logs the password; only whether the form arrived and whether it matched.
+    console.log(`unlock parsed=${parsed} received=${!!pw} match=${ok}`);
+    if (!ok) return gate({ to, error: true });
     return new Response(null, {
       status: 303,
       headers: {
